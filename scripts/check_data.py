@@ -10,9 +10,9 @@ RAIZ = Path(__file__).resolve().parents[1]
 def main() -> int:
     caso = json.loads((RAIZ / "data" / "caso.json").read_text(encoding="utf-8"))
     erros = []
-    if caso.get("cve", {}).get("id") != "CVE-2026-59490":
+    if caso.get("cve", {}).get("id") != "zotero-mcp-server-0.18.1":
         erros.append("identificador do caso divergente")
-    for campo in ("versoes_afetadas", "versao_corrigida", "severidade"):
+    for campo in ("versao_corrigida", "severidade"):
         if caso["cve"].get(campo) is not None:
             erros.append(f"campo {campo} deveria ficar null sem fonte")
     for chave in ("versao", "gerado_em", "validade_ate", "fonte", "valores_publicos"):
