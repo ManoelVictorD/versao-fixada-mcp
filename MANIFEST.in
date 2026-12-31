@@ -1,0 +1,2 @@
+include README.md LICENSE CHANGELOG.md
+recursive-include src/versao_fixada_mcp/data *.json

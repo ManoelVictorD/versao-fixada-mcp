@@ -1,0 +1,47 @@
+{
+  "cve": {
+    "correcao_registrada": "versao exata fixada e registro de aprovada com publicador",
+    "data_registro": "2026-12-10",
+    "id": "zotero-mcp-server-0.18.1",
+    "produto": "zotero-mcp-server no PyPI, cliente MCP sem pin",
+    "resumo": "Versao maliciosa publicada com conta de mantenedor roubada; cliente sem versao fixada atualizou sozinho na inicializacao.",
+    "severidade": null,
+    "versao_corrigida": null,
+    "versoes_afetadas": "0.18.1"
+  },
+  "fonte": {
+    "data": "2026-12-10",
+    "nome": "Caso registrado na analise de mercado de 25/12/2026, secao 24, a partir da publicacao maliciosa de 10/12/2026",
+    "tipo": "registro-aprovado"
+  },
+  "gerado_em": "2026-12-31",
+  "invariante": "nenhum fato alem do registrado na fonte; o que a fonte nao informa fica null e declarado",
+  "validade_ate": "2027-06-10",
+  "valores_publicos": {
+    "checklist_sessao": [
+      "Versao exata fixada em todo lancamento MCP",
+      "Registro de versao aprovada com publicador",
+      "Troca de versao ou publicador bloqueia",
+      "Teto global de sessoes com recusa 429",
+      "Expiracao por ociosidade e vida maxima",
+      "Auditoria sem identificador em claro",
+      "Token fora de loopback, Origin fechada e Host conferido"
+    ],
+    "limites_sessao": {
+      "chamadas_por_minuto": 120,
+      "corpo_maximo_bytes": 65536,
+      "ocioso_padrao_segundos": 300,
+      "teto_padrao": 64,
+      "teto_por_cliente_padrao": 8,
+      "vida_maxima_padrao_segundos": 3600
+    },
+    "recusas": [
+      "lancamento sem versao exata fixada",
+      "versao diferente da aprovada",
+      "troca de publicador",
+      "initialize acima do teto",
+      "Origin fora da lista e Host desconhecido"
+    ]
+  },
+  "versao": "2026.12.31"
+}
