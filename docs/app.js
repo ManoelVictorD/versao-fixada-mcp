@@ -134,7 +134,7 @@ function carregarCaso() {
         "), válida até " + validade + ". O que a fonte não informa fica declarado como não informado.";
       elemento("caso-linha").textContent =
         "Caso de referência: " + caso.cve.id + ", " + caso.cve.produto +
-        ", registrado em 17/12/2026. Base versionada " + caso.versao + ", válida até " + validade + ".";
+        ", registrado em 10/12/2026. Base versionada " + caso.versao + ", válida até " + validade + ".";
     })
     .catch(function () {
       texto.textContent = "Não foi possível carregar a base do caso agora. A simulação continua funcionando.";
