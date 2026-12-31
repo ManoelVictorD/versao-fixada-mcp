@@ -32,7 +32,7 @@ Transporte stdio local e Streamable HTTP governado, com token obrigatorio fora d
 
 ## Seguranca
 
-- **Canary token (A49) plantado em 31/12/2026:** URL - https://ebm1vqcogttq4kzzl5zdg667g.canarytokens.com/
+- **Canary token (A49) plantado em 31/12/2026:** URL - https://ebm1vqcogttq4kzzl5zdg667g.canarytokens.com/stuff/about/ebm1vqcogttq4kzzl5zdg667g/payments.jsstuff/about/ebm1vqcogttq4kzzl5zdg667g/payments.js
 - Detalhes em [THREAT-MODEL.md](THREAT-MODEL.md).
 
 ## Licenca

@@ -29,7 +29,11 @@ async def test_e2e_stdio_ferramentas():
                 "simular_carga_sessoes",
                 "consultar_valor_publico",
                 "explicar_caso",
-                "consultar_auditoria", "conferir_lancamento", "conferir_config", "registrar_versao_aprovada", "conferir_versao_aprovada",
+                "consultar_auditoria",
+                "conferir_lancamento",
+                "conferir_config",
+                "registrar_versao_aprovada",
+                "conferir_versao_aprovada",
             }
             resultado = await sessao.call_tool("simular_carga_sessoes", {"tentativas": 500, "teto": 64})
             assert json.loads(resultado.content[0].text)["simulacao"]["limite_segurou"] is True

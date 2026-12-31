@@ -19,10 +19,12 @@ def test_latest_nao_e_pin():
 
 
 def test_configuracao_bloqueia_quem_nao_tem_pin():
-    r = conferir_configuracao({
-        "bom": {"command": "npx", "args": ["pacote@1.0.0"]},
-        "ruim": {"command": "npx", "args": ["outro"]},
-    })
+    r = conferir_configuracao(
+        {
+            "bom": {"command": "npx", "args": ["pacote@1.0.0"]},
+            "ruim": {"command": "npx", "args": ["outro"]},
+        }
+    )
     assert r["bloqueados"] == ["ruim"]
 
 

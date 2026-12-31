@@ -7,6 +7,7 @@ from typing import Any
 
 from . import auditoria, rate_limit
 from .caso import carregar_caso, valores_publicos
+from .pin import RegistroAprovadas, analisar_comando, conferir_configuracao
 from .sessoes import Configuracao, GovernadorSessoes, simular_carga
 from .validation import CHAVES_PUBLICAS, PedidoSimulacao
 
@@ -142,8 +143,6 @@ def configurar_de_ambiente(env: dict[str, str]) -> GovernadorSessoes:
     )
     return configurar_governador(GovernadorSessoes(config))
 
-
-from .pin import RegistroAprovadas, analisar_comando, conferir_configuracao
 
 _registro = RegistroAprovadas()
 

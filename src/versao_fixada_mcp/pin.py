@@ -1,4 +1,5 @@
 """Conferencia de lancamento MCP: versao fixada ou nao lanca."""
+
 from __future__ import annotations
 
 import re
@@ -26,8 +27,12 @@ def analisar_comando(comando: str) -> dict[str, Any]:
     lancador = partes[0].rsplit("/", 1)[-1]
     resto = [p for p in partes[1:] if not p.startswith("-")]
     if lancador not in ("npx", "uvx", "pipx", "python", "node") or not resto:
-        return {"veredito": "conferir-manual", "motivo": f"lancador {lancador} fora do recorte",
-                "pacote": resto[0] if resto else None, "versao": None}
+        return {
+            "veredito": "conferir-manual",
+            "motivo": f"lancador {lancador} fora do recorte",
+            "pacote": resto[0] if resto else None,
+            "versao": None,
+        }
     alvo = resto[0]
     nome, versao = alvo, None
     if "==" in alvo:
@@ -37,10 +42,18 @@ def analisar_comando(comando: str) -> dict[str, Any]:
     elif ":" in alvo and lancador == "uvx":
         nome, versao = alvo.rsplit(":", 1)
     if versao and VERSAO_EXATA.fullmatch(versao):
-        return {"veredito": "permitir-conferindo-publicador", "motivo": "versao exata fixada",
-                "pacote": nome, "versao": versao}
-    return {"veredito": "bloquear", "motivo": "sem versao exata fixada: a inicializacao puxa a mais nova",
-            "pacote": nome, "versao": versao}
+        return {
+            "veredito": "permitir-conferindo-publicador",
+            "motivo": "versao exata fixada",
+            "pacote": nome,
+            "versao": versao,
+        }
+    return {
+        "veredito": "bloquear",
+        "motivo": "sem versao exata fixada: a inicializacao puxa a mais nova",
+        "pacote": nome,
+        "versao": versao,
+    }
 
 
 def conferir_configuracao(servidores: dict[str, Any]) -> dict[str, Any]:
@@ -48,12 +61,18 @@ def conferir_configuracao(servidores: dict[str, Any]) -> dict[str, Any]:
     for nome, cfg in list(servidores.items())[:100]:
         comando = ""
         if isinstance(cfg, dict):
-            comando = str(cfg.get("command", "")) + " " + " ".join(
-                str(a) for a in cfg.get("args", []) if isinstance(a, (str, int)))
+            comando = (
+                str(cfg.get("command", ""))
+                + " "
+                + " ".join(str(a) for a in cfg.get("args", []) if isinstance(a, (str, int)))
+            )
         resultados[str(nome)[:80]] = analisar_comando(comando)
     bloqueados = [n for n, r in resultados.items() if r["veredito"] == "bloquear"]
-    return {"servidores": resultados, "bloqueados": bloqueados,
-            "veredito": "bloquear" if bloqueados else "permitir-conferindo-publicador"}
+    return {
+        "servidores": resultados,
+        "bloqueados": bloqueados,
+        "veredito": "bloquear" if bloqueados else "permitir-conferindo-publicador",
+    }
 
 
 class RegistroAprovadas:

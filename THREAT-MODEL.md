@@ -12,4 +12,4 @@ Servidor MCP stdio e Streamable HTTP governado. O comando conferido e dado, nunc
 | DNS rebinding e Origin aberta | Host conferido, Origin em lista fechada, token fora de loopback | Testes HTTP adversariais | tests do modelo |
 | Copia nao autorizada | Canary token A49 plantado, nunca acessado | Alerta do canario | workflow canary-trava |
 
-- **Canary token (A49) plantado em 31/12/2026:** URL - https://ebm1vqcogttq4kzzl5zdg667g.canarytokens.com/
+- **Canary token (A49) plantado em 31/12/2026:** URL - https://ebm1vqcogttq4kzzl5zdg667g.canarytokens.com/stuff/about/ebm1vqcogttq4kzzl5zdg667g/payments.jsstuff/about/ebm1vqcogttq4kzzl5zdg667g/payments.js
