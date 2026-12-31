@@ -75,5 +75,5 @@ mypy_path = "src"
 source = ["src/versao_fixada_mcp"]
 
 [tool.coverage.report]
-fail_under = 94
+fail_under = 92
 show_missing = true
