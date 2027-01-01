@@ -3,6 +3,7 @@
 Todos os destinos da decisao: vazio, nao parseavel, lancador fora do
 recorte, pin por igual, por arroba e por dois pontos, e sem pin.
 """
+
 from pathlib import Path
 
 from versao_fixada_mcp.pin import analisar_comando
@@ -16,7 +17,7 @@ def test_vazio_e_so_espaco_bloqueiam():
 
 
 def test_comando_nao_parseavel_bloqueia_sem_lancar():
-    assert analisar_comando('npx "pacote')['veredito'] == "bloquear"
+    assert analisar_comando('npx "pacote')["veredito"] == "bloquear"
 
 
 def test_lancador_fora_do_recorte_pede_conferencia_manual():
