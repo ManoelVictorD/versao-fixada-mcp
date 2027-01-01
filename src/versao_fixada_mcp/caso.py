@@ -8,14 +8,12 @@ A validade e conferida por script e workflow agendado de frescor.
 from __future__ import annotations
 
 import json
-
-# Projeto exige Python 3.12 ou mais novo: importlib.resources e nativo.
-from importlib import resources  # nosemgrep
+from pathlib import Path
 from typing import Any
 
 
 def carregar_caso() -> dict[str, Any]:
-    texto = resources.files("versao_fixada_mcp").joinpath("data/caso.json").read_text(encoding="utf-8")
+    texto = (Path(__file__).parent / "data" / "caso.json").read_text(encoding="utf-8")
     dados: dict[str, Any] = json.loads(texto)
     return dados
 
